@@ -1,25 +1,21 @@
-import { request } from './client.js'
+import { request } from "./client";
 
-export function getUsers() {
-  return request('/users')
-}
+// GET all users
+export const getUsers = () => request("/users");
 
-export function getUser(id) {
-  return request(`/users/${id}`)
-}
+// GET one user by id
+export const getUser = (id) => request(`/users/${id}`);
 
-export function findUserByEmail(email) {
-  return request(`/users?email=${encodeURIComponent(email)}`)
-}
+// GET users with this email (returns an array: empty if none)
+export const findUserByEmail = (email) => request(`/users?email=${encodeURIComponent(email)}`);
 
-export function createUser(user) {
-  return request('/users', { method: 'POST', body: JSON.stringify(user) })
-}
+// POST a new user (Register)
+export const createUser = (user) =>
+  request("/users", { method: "POST", body: JSON.stringify(user) });
 
-export function updateUser(id, changes) {
-  return request(`/users/${id}`, { method: 'PATCH', body: JSON.stringify(changes) })
-}
+// PATCH a user (Edit Profile)
+export const updateUser = (id, changes) =>
+  request(`/users/${id}`, { method: "PATCH", body: JSON.stringify(changes) });
 
-export function deleteUser(id) {
-  return request(`/users/${id}`, { method: 'DELETE' })
-}
+// DELETE a user (Delete account)
+export const deleteUser = (id) => request(`/users/${id}`, { method: "DELETE" });

@@ -81,7 +81,7 @@
       "category": "school", "goal": "learn", "commitment": "<3",
       "roles": [ { "roleId": "RL01", "title": "Presenter", "skillIds": ["S4011"], "slots": 1 } ],
       "members": [],
-      "deadline": "2027-01-20", "status": "open", "createdAt": "2026-12-06T11:00:00Z" },
+      "deadline": "2027-02-28", "status": "open", "createdAt": "2026-12-06T11:00:00Z" },
 
     { "id": "P2005", "ownerId": "U1004", "title": "Hack&Roll Team",
       "description": "24-hour hackathon. Planning an AI study-buddy app.",
@@ -91,7 +91,7 @@
         { "roleId": "RL02", "title": "Backend Dev", "skillIds": ["S4002"], "slots": 1 }
       ],
       "members": [ { "userId": "U1002", "roleId": "RL02" } ],
-      "deadline": "2027-01-10", "status": "open", "createdAt": "2026-12-07T16:00:00Z" },
+      "deadline": "2027-02-20", "status": "open", "createdAt": "2026-12-07T16:00:00Z" },
 
     { "id": "P2006", "ownerId": "U1003", "title": "Cyber CTF Squad",
       "description": "Team for the national student CTF. Weekly practice on past challenges.",

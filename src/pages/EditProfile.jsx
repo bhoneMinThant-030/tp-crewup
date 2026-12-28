@@ -1,5 +1,5 @@
-function EditProfile() {
-  return <h1 className="text-2xl font-bold">EditProfile</h1>
-}
+const EditProfile = () => {
+  return <h1 className="text-2xl font-bold">EditProfile</h1>;
+};
 
-export default EditProfile
+export default EditProfile;

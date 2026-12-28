@@ -1,21 +1,18 @@
-import { request } from './client.js'
+import { request } from "./client";
 
-export function getProjects() {
-  return request('/projects')
-}
+// GET all projects
+export const getProjects = () => request("/projects");
 
-export function getProject(id) {
-  return request(`/projects/${id}`)
-}
+// GET one project by id
+export const getProject = (id) => request(`/projects/${id}`);
 
-export function createProject(project) {
-  return request('/projects', { method: 'POST', body: JSON.stringify(project) })
-}
+// POST a new project
+export const createProject = (project) =>
+  request("/projects", { method: "POST", body: JSON.stringify(project) });
 
-export function updateProject(id, changes) {
-  return request(`/projects/${id}`, { method: 'PATCH', body: JSON.stringify(changes) })
-}
+// PATCH: change only the fields given
+export const updateProject = (id, changes) =>
+  request(`/projects/${id}`, { method: "PATCH", body: JSON.stringify(changes) });
 
-export function deleteProject(id) {
-  return request(`/projects/${id}`, { method: 'DELETE' })
-}
+// DELETE a project
+export const deleteProject = (id) => request(`/projects/${id}`, { method: "DELETE" });

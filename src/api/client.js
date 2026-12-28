@@ -1,19 +1,22 @@
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001'
+// The json-server address. In Part 2, point this at the Express server instead.
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5050";
 
-export async function request(path, options = {}) {
-  let response
+// Sends one request to the server and returns the JSON reply.
+// Throws an Error with a readable message if anything goes wrong.
+export const request = async (path, options = {}) => {
+  let res;
   try {
-    response = await fetch(`${BASE_URL}${path}`, {
+    res = await fetch(`${API_URL}${path}`, {
       ...options,
-      headers: { 'Content-Type': 'application/json', ...options.headers },
-    })
+      headers: { "Content-Type": "application/json", ...options.headers },
+    });
   } catch {
-    throw new Error('Cannot reach the server. Is json-server running?')
+    // fetch only throws when the server cannot be reached at all
+    throw new Error("Cannot reach the server. Is json-server running?");
   }
 
-  if (!response.ok) {
-    throw new Error(`Request failed (${response.status})`)
-  }
+  // the server replied, but with an error code (e.g. 404 Not Found)
+  if (!res.ok) throw new Error(`Request failed (${res.status})`);
 
-  return response.json()
-}
+  return res.json();
+};

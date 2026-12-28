@@ -1,5 +1,4 @@
-import { request } from './client.js'
+import { request } from "./client";
 
-export function getSkills() {
-  return request('/skills')
-}
+// GET the fixed list of skills
+export const getSkills = () => request("/skills");

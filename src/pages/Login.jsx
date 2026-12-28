@@ -1,5 +1,5 @@
-function Login() {
-  return <h1 className="text-2xl font-bold">Login</h1>
-}
+const Login = () => {
+  return <h1 className="text-2xl font-bold">Login</h1>;
+};
 
-export default Login
+export default Login;

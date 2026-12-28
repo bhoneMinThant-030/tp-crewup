@@ -1,14 +1,15 @@
-import { request } from './client.js'
+import { request } from "./client";
 
-export function getJoinRequests(filters = {}) {
-  const query = new URLSearchParams(filters).toString()
-  return request(`/joinRequests${query ? `?${query}` : ''}`)
-}
+// GET join requests, optionally filtered, e.g. getJoinRequests({ applicantId: "U1001" })
+export const getJoinRequests = (filters = {}) => {
+  const query = new URLSearchParams(filters).toString();
+  return request(`/joinRequests${query ? `?${query}` : ""}`);
+};
 
-export function createJoinRequest(joinRequest) {
-  return request('/joinRequests', { method: 'POST', body: JSON.stringify(joinRequest) })
-}
+// POST a new join request (Apply)
+export const createJoinRequest = (joinRequest) =>
+  request("/joinRequests", { method: "POST", body: JSON.stringify(joinRequest) });
 
-export function updateJoinRequest(id, changes) {
-  return request(`/joinRequests/${id}`, { method: 'PATCH', body: JSON.stringify(changes) })
-}
+// PATCH a join request (Accept / Reject / Withdraw change the status)
+export const updateJoinRequest = (id, changes) =>
+  request(`/joinRequests/${id}`, { method: "PATCH", body: JSON.stringify(changes) });

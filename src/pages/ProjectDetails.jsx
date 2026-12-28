@@ -1,8 +1,10 @@
-import { useParams } from 'react-router'
+import { useParams } from "react-router";
 
-function ProjectDetails() {
-  const { projectId } = useParams()
-  return <h1 className="text-2xl font-bold">Project Details: {projectId}</h1>
-}
+const ProjectDetails = () => {
+  // get the project id from the URL (/projects/:id)
+  const { id } = useParams();
 
-export default ProjectDetails
+  return <h1 className="text-2xl font-bold">Project Details: {id}</h1>;
+};
+
+export default ProjectDetails;
