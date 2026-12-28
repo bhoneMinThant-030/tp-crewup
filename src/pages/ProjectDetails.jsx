@@ -4,13 +4,18 @@ import { useParams, Link } from "react-router";
 import { getProject } from "../api/projects";
 import { getUsers } from "../api/users";
 import { getSkills } from "../api/skills";
+import SlotBar from "../components/SlotBar";
+import { initials } from "../utils/users";
 import {
   CATEGORY_LABELS,
   GOAL_LABELS,
   COMMITMENT_LABELS,
   filledCount,
   isRecruiting,
+  totalSlots,
   formatDate,
+  categoryBadgeClass,
+  daysLeft,
 } from "../utils/projects";
 
 const ProjectDetails = () => {
@@ -49,13 +54,13 @@ const ProjectDetails = () => {
   const skillName = (skillId) => skills.find((skill) => skill.id === skillId)?.name || skillId;
 
   // 6. edge cases: still loading, project not found, server error
-  if (loading) return <p>Loading project...</p>;
+  if (loading) return <p className="text-muted">Loading project...</p>;
 
   if (error.includes("404")) {
     return (
       <div className="text-center">
         <h1 className="text-2xl font-bold">Project not found</h1>
-        <Link to="/browse" className="mt-4 inline-block underline">
+        <Link to="/browse" className="btn-ghost mt-4 inline-block">
           Back to Browse
         </Link>
       </div>
@@ -63,82 +68,128 @@ const ProjectDetails = () => {
   }
 
   if (error) {
-    return <p className="rounded border border-red-400 bg-red-50 p-3 text-red-700">{error}</p>;
+    return <p className="rounded-xl border border-red-300 bg-red-50 p-4 text-red-700">{error}</p>;
   }
 
-  // 7. render the page
+  // 7. numbers for the "At a glance" card
+  const filledTotal = project.members.length;
+  const slotsTotal = totalSlots(project);
+  const days = daysLeft(project.deadline);
+  const owner = userName(project.ownerId);
+
+  // 8. render the page: main column on the left, "At a glance" card on the right
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <Link to="/browse" className="text-sm underline">
+    <div className="mx-auto max-w-5xl">
+      <Link to="/browse" className="text-sm text-muted hover:text-ink">
         ← Back to Browse
       </Link>
 
-      {/* header */}
-      <section className="rounded-lg border border-gray-300 bg-white p-6">
-        <span className="rounded-full bg-gray-200 px-3 py-1 text-xs font-semibold uppercase">
-          {CATEGORY_LABELS[project.category]}
-        </span>
-        {!isRecruiting(project) && (
-          <span className="ml-2 rounded-full bg-gray-800 px-3 py-1 text-xs font-semibold uppercase text-white">
-            Closed
-          </span>
-        )}
-        <h1 className="mt-3 text-2xl font-bold">{project.title}</h1>
-        <p className="mt-1 text-sm text-gray-600">Posted by {userName(project.ownerId)}</p>
-        <p className="mt-4">{project.description}</p>
-        <p className="mt-4 text-sm">
-          Goal: {GOAL_LABELS[project.goal]} · {COMMITMENT_LABELS[project.commitment]} · Deadline{" "}
-          {formatDate(project.deadline)}
-        </p>
-      </section>
+      <div className="mt-3 grid gap-6 lg:grid-cols-[1fr_300px]">
+        {/* left column */}
+        <div className="space-y-6">
+          {/* header */}
+          <section className="card p-6">
+            <span className={`rounded-md px-2 py-0.5 text-xs font-bold uppercase ${categoryBadgeClass(project.category)}`}>
+              {CATEGORY_LABELS[project.category]}
+            </span>
+            {!isRecruiting(project) && <span className="tag ml-2">Closed</span>}
+            <h1 className="mt-3 text-[clamp(1.5rem,3vw,2rem)] leading-tight">{project.title}</h1>
+            <p className="mt-4">{project.description}</p>
+          </section>
 
-      {/* roles table */}
-      <section className="rounded-lg border border-gray-300 bg-white p-6">
-        <h2 className="text-lg font-bold">Roles</h2>
-        <table className="mt-3 w-full text-left text-sm">
-          <thead>
-            <tr className="border-b border-gray-300">
-              <th className="py-2">Role</th>
-              <th className="py-2">Skills</th>
-              <th className="py-2">Filled</th>
-            </tr>
-          </thead>
-          <tbody>
-            {project.roles.map((role) => {
-              const filled = filledCount(project, role.roleId);
-              return (
-                <tr key={role.roleId} className="border-b border-gray-200">
-                  <td className="py-2 font-semibold">{role.title}</td>
-                  <td className="py-2">{role.skillIds.map(skillName).join(", ")}</td>
-                  <td className="py-2">
-                    {filled}/{role.slots}
-                    {filled >= role.slots && <span className="ml-2 font-semibold">FULL</span>}
-                  </td>
+          {/* roles table */}
+          <section className="card p-6">
+            <h2 className="text-lg">Roles</h2>
+            <table className="mt-3 w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-hairline font-mono text-xs text-muted uppercase">
+                  <th className="py-2 font-medium">Role</th>
+                  <th className="py-2 font-medium">Skills</th>
+                  <th className="w-32 py-2 font-medium">Filled</th>
                 </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </section>
+              </thead>
+              <tbody>
+                {project.roles.map((role) => {
+                  const filled = filledCount(project, role.roleId);
+                  return (
+                    <tr key={role.roleId} className="border-b border-hairline last:border-0">
+                      <td className="py-3 font-semibold">{role.title}</td>
+                      <td className="py-3 text-muted">{role.skillIds.map(skillName).join(", ")}</td>
+                      <td className="py-3">
+                        <p className="mb-1 font-mono text-xs tabular-nums">
+                          {filled}/{role.slots}
+                          {filled >= role.slots && <span className="tag ml-2">Full</span>}
+                        </p>
+                        <SlotBar filled={filled} total={role.slots} />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </section>
 
-      {/* members list */}
-      <section className="rounded-lg border border-gray-300 bg-white p-6">
-        <h2 className="text-lg font-bold">Members</h2>
-        {project.members.length === 0 ? (
-          <p className="mt-2 text-sm text-gray-600">No members yet. Be the first to join.</p>
-        ) : (
-          <ul className="mt-2 space-y-1 text-sm">
-            {project.members.map((member) => (
-              <li key={member.userId}>
-                <Link to={`/profile/${member.userId}`} className="underline">
-                  {userName(member.userId)}
-                </Link>{" "}
-                — {project.roles.find((role) => role.roleId === member.roleId)?.title}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+          {/* members list */}
+          <section className="card p-6">
+            <h2 className="text-lg">Members</h2>
+            {project.members.length === 0 ? (
+              <p className="mt-2 text-sm text-muted">No members yet. Be the first to join.</p>
+            ) : (
+              <ul className="mt-3 space-y-3 text-sm">
+                {project.members.map((member) => (
+                  <li key={member.userId} className="flex items-center gap-3">
+                    <span className="avatar">{initials(userName(member.userId))}</span>
+                    <div>
+                      <Link to={`/profile/${member.userId}`} className="font-semibold hover:text-cobalt">
+                        {userName(member.userId)}
+                      </Link>
+                      <p className="text-muted">
+                        {project.roles.find((role) => role.roleId === member.roleId)?.title}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+
+        {/* right column: sticks below the navbar while scrolling */}
+        <aside className="card h-fit space-y-5 p-6 lg:sticky lg:top-20">
+          <h2 className="font-mono text-xs text-muted uppercase">At a glance</h2>
+
+          <div>
+            <p className="text-sm text-muted">Deadline</p>
+            <p className="font-semibold">{formatDate(project.deadline)}</p>
+            <p className="font-mono text-xs text-muted">{days >= 0 ? `${days} days left` : "Deadline passed"}</p>
+          </div>
+
+          <div>
+            <p className="text-sm text-muted">Team</p>
+            <p className="mb-1.5 font-semibold tabular-nums">
+              {filledTotal}/{slotsTotal} slots filled
+            </p>
+            <SlotBar filled={filledTotal} total={slotsTotal} />
+          </div>
+
+          <div>
+            <p className="text-sm text-muted">Goal · Time</p>
+            <p className="font-semibold">
+              {GOAL_LABELS[project.goal]} · {COMMITMENT_LABELS[project.commitment]}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3 border-t border-hairline pt-5">
+            <span className="avatar">{initials(owner)}</span>
+            <div>
+              <p className="text-sm text-muted">Posted by</p>
+              <Link to={`/profile/${project.ownerId}`} className="font-semibold hover:text-cobalt">
+                {owner}
+              </Link>
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
   );
 };

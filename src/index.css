@@ -1,1 +1,72 @@
 @import "tailwindcss";
+
+/* 1. Design tokens. Tailwind turns each one into classes,
+   e.g. --color-canvas -> bg-canvas, --color-hairline -> border-hairline */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-canvas: #f8f8f6; /* page background */
+  --color-card: #ffffff; /* card surface */
+  --color-subtle: #f1f0ec; /* tag backgrounds */
+  --color-hairline: #e4e3dd; /* 1px borders */
+  --color-hairline-strong: #c5c4bc; /* border on hover */
+  --color-ink: #141413; /* main text */
+  --color-muted: #5c5b57; /* secondary text */
+  --color-cobalt: #2563eb; /* buttons, links, ticked boxes */
+  --color-compete: #d97706; /* hackathon / competition badge */
+  --color-build: #059669; /* personal / school badge */
+}
+
+/* 2. Base styles for the whole page */
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink;
+    line-height: 1.55;
+  }
+  h1,
+  h2 {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* 3. Reusable classes so the JSX stays short */
+@layer components {
+  .card {
+    @apply rounded-xl border border-hairline bg-card p-5;
+  }
+  .tag {
+    @apply rounded-md bg-subtle px-2 py-0.5 font-mono text-xs text-muted uppercase;
+  }
+  .input {
+    @apply w-full rounded-lg border border-hairline bg-card px-3 py-2 text-sm focus:border-cobalt focus:outline-none;
+  }
+  .btn-primary {
+    @apply rounded-lg bg-cobalt px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700;
+  }
+  .btn-ghost {
+    @apply rounded-lg border border-hairline px-3 py-1.5 text-sm font-semibold hover:border-hairline-strong;
+  }
+}
+
+/* 4. Extra styles for the second pass */
+@layer components {
+  /* dropdowns: hide the browser arrow and draw our own chevron */
+  select.input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235c5b57' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2rem;
+  }
+  /* faint dot pattern for the hero panel */
+  .dot-grid {
+    background-image: radial-gradient(var(--color-hairline-strong) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  /* round circle with someone's initials */
+  .avatar {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white;
+  }
+}

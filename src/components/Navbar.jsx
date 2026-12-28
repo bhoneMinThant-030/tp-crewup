@@ -1,25 +1,29 @@
 import { Link, NavLink } from "react-router";
 
-// NavLink passes isActive, so the current page's link is bold and underlined
+// NavLink passes isActive, so the current page's link is dark and the rest are muted
 const linkClass = ({ isActive }) =>
-  isActive ? "font-semibold underline underline-offset-4" : "text-gray-600 hover:text-gray-900";
+  isActive
+    ? "whitespace-nowrap text-sm font-semibold text-ink"
+    : "whitespace-nowrap text-sm text-muted hover:text-ink";
 
 const Navbar = () => {
   return (
-    <header className="border-b border-gray-300 bg-white">
-      <nav className="mx-auto flex max-w-6xl items-center gap-8 px-6 py-4">
-        <Link to="/browse" className="mr-auto rounded border-2 border-gray-900 px-3 py-1 font-bold">
-          TP CrewUp
+    // sticky + see-through background with blur, so cards slide under it when scrolling
+    <header className="sticky top-0 z-10 border-b border-hairline bg-canvas/85 backdrop-blur-md">
+      <nav className="mx-auto flex max-w-[1200px] items-center gap-3 px-4 py-3 sm:gap-6 sm:px-6">
+        <Link to="/browse" className="mr-auto whitespace-nowrap text-lg font-bold tracking-tight">
+          TP <span className="text-cobalt">CrewUp</span>
         </Link>
         <NavLink to="/browse" className={linkClass}>Browse</NavLink>
-        <NavLink to="/projects/add" className={linkClass}>Post a Project</NavLink>
         <NavLink to="/activity" className={linkClass}>My Activity</NavLink>
-        {/* TODO Step 5: replace U1001 with the logged-in user's id */}
-        <NavLink
-          to="/profile/U1001"
-          aria-label="My profile"
-          className="h-9 w-9 rounded-full border-2 border-gray-900 bg-gray-200"
-        />
+        <NavLink to="/projects/add" className="btn-primary whitespace-nowrap">
+          {/* phones show "Post", wider screens show "Post a Project" */}
+          Post<span className="hidden sm:inline"> a Project</span>
+        </NavLink>
+        {/* TODO Step 5: use the logged-in user's id and initials */}
+        <NavLink to="/profile/U1001" aria-label="My profile" className="avatar hover:opacity-80">
+          LW
+        </NavLink>
       </nav>
     </header>
   );

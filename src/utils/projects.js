@@ -42,3 +42,15 @@ export const formatDate = (dateString) =>
     month: "short",
     year: "numeric",
   });
+
+// Badge colour: amber for hackathon/competition, green for personal/school
+export const categoryBadgeClass = (category) =>
+  category === "hackathon" || category === "competition"
+    ? "bg-amber-50 text-compete"
+    : "bg-emerald-50 text-build";
+
+// Whole days from today until the deadline (0 = today)
+export const daysLeft = (dateString) => {
+  const today = new Date(new Date().toISOString().slice(0, 10));
+  return Math.round((new Date(dateString) - today) / (1000 * 60 * 60 * 24));
+};
