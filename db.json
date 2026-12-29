@@ -1,470 +1,128 @@
 {
   "users": [
-    {
-      "id": "U1001",
-      "name": "Lim Wei Jie",
-      "email": "2501234A@student.tp.edu.sg",
-      "password": "password123",
-      "course": "Diploma in Information Technology",
-      "year": 2,
+    { "id": "U1001", "name": "Lim Wei Jie", "email": "2501234A@student.tp.edu.sg", "password": "password123",
+      "course": "Diploma in Information Technology", "year": 2,
       "bio": "Backend dev, looking for hackathon teams",
-      "skillIds": [
-        "S4001",
-        "S4002",
-        "S4003",
-        "S4011"
-      ],
-      "interests": [
-        "hackathons",
-        "fintech"
-      ],
+      "skillIds": ["S4001", "S4002", "S4003", "S4011"], "interests": ["hackathons", "fintech"],
       "availability": "Weekday evenings",
-      "links": {
-        "github": "github.com/weijie",
-        "portfolio": "weijie.dev"
-      }
-    },
-    {
-      "id": "U1002",
-      "name": "Nur Aisyah",
-      "email": "2502345B@student.tp.edu.sg",
-      "password": "password123",
-      "course": "Diploma in Applied AI & Analytics",
-      "year": 2,
+      "links": { "github": "github.com/weijie", "portfolio": "weijie.dev" } },
+    { "id": "U1002", "name": "Nur Aisyah", "email": "2502345B@student.tp.edu.sg", "password": "password123",
+      "course": "Diploma in Applied AI & Analytics", "year": 2,
       "bio": "I like building APIs and cleaning messy data",
-      "skillIds": [
-        "S4002",
-        "S4003",
-        "S4004"
-      ],
-      "interests": [
-        "hackathons",
-        "AI"
-      ],
+      "skillIds": ["S4002", "S4003", "S4004"], "interests": ["hackathons", "AI"],
       "availability": "Weekends",
-      "links": {
-        "github": "github.com/aisyah",
-        "portfolio": ""
-      }
-    },
-    {
-      "id": "U1003",
-      "name": "Ravi Kumar",
-      "email": "2503456C@student.tp.edu.sg",
-      "password": "password123",
-      "course": "Diploma in Cybersecurity & Digital Forensics",
-      "year": 3,
+      "links": { "github": "github.com/aisyah", "portfolio": "" } },
+    { "id": "U1003", "name": "Ravi Kumar", "email": "2503456C@student.tp.edu.sg", "password": "password123",
+      "course": "Diploma in Cybersecurity & Digital Forensics", "year": 3,
       "bio": "CTF player, also into networking",
-      "skillIds": [
-        "S4004",
-        "S4007",
-        "S4008",
-        "S4010"
-      ],
-      "interests": [
-        "competitions",
-        "security"
-      ],
+      "skillIds": ["S4004", "S4007", "S4008", "S4010"], "interests": ["competitions", "security"],
       "availability": "Weekday afternoons",
-      "links": {
-        "github": "github.com/ravik",
-        "portfolio": ""
-      }
-    },
-    {
-      "id": "U1004",
-      "name": "Tan Jun Hao",
-      "email": "2504567D@student.tp.edu.sg",
-      "password": "password123",
-      "course": "Diploma in Information Technology",
-      "year": 1,
+      "links": { "github": "github.com/ravik", "portfolio": "" } },
+    { "id": "U1004", "name": "Tan Jun Hao", "email": "2504567D@student.tp.edu.sg", "password": "password123",
+      "course": "Diploma in Information Technology", "year": 1,
       "bio": "Frontend first, design second",
-      "skillIds": [
-        "S4001",
-        "S4005",
-        "S4006"
-      ],
-      "interests": [
-        "hackathons",
-        "UI design"
-      ],
+      "skillIds": ["S4001", "S4005", "S4006"], "interests": ["hackathons", "UI design"],
       "availability": "Weekday evenings",
-      "links": {
-        "github": "github.com/junhao",
-        "portfolio": "junhao.design"
-      }
-    },
-    {
-      "id": "U1005",
-      "name": "Chloe Ng",
-      "email": "2505678E@student.tp.edu.sg",
-      "password": "password123",
-      "course": "Diploma in Big Data & Analytics",
-      "year": 2,
+      "links": { "github": "github.com/junhao", "portfolio": "junhao.design" } },
+    { "id": "U1005", "name": "Chloe Ng", "email": "2505678E@student.tp.edu.sg", "password": "password123",
+      "course": "Diploma in Big Data & Analytics", "year": 2,
       "bio": "Data storyteller, can also pitch",
-      "skillIds": [
-        "S4004",
-        "S4010",
-        "S4011"
-      ],
-      "interests": [
-        "personal projects",
-        "data"
-      ],
+      "skillIds": ["S4004", "S4010", "S4011"], "interests": ["personal projects", "data"],
       "availability": "Flexible",
-      "links": {
-        "github": "github.com/chloeng",
-        "portfolio": ""
-      }
-    },
-    {
-      "id": "L04KUScmJVY",
-      "name": "Bhone",
-      "email": "2503073E@student.tp.edu.sg",
-      "password": "Bmt2712005$$$",
-      "course": "IT",
-      "year": 1,
-      "bio": "",
-      "skillIds": [],
-      "interests": [],
-      "availability": "",
-      "links": {
-        "github": "",
-        "portfolio": ""
-      }
-    }
+      "links": { "github": "github.com/chloeng", "portfolio": "" } }
   ],
+
   "skills": [
-    {
-      "id": "S4001",
-      "name": "React",
-      "category": "frontend"
-    },
-    {
-      "id": "S4002",
-      "name": "Node.js",
-      "category": "backend"
-    },
-    {
-      "id": "S4003",
-      "name": "MongoDB",
-      "category": "backend"
-    },
-    {
-      "id": "S4004",
-      "name": "Python",
-      "category": "data"
-    },
-    {
-      "id": "S4005",
-      "name": "Figma",
-      "category": "design"
-    },
-    {
-      "id": "S4006",
-      "name": "UI/UX Design",
-      "category": "design"
-    },
-    {
-      "id": "S4007",
-      "name": "Networking",
-      "category": "cloud"
-    },
-    {
-      "id": "S4008",
-      "name": "Cybersecurity",
-      "category": "security"
-    },
-    {
-      "id": "S4009",
-      "name": "Machine Learning",
-      "category": "ai"
-    },
-    {
-      "id": "S4010",
-      "name": "Data Analysis",
-      "category": "data"
-    },
-    {
-      "id": "S4011",
-      "name": "Pitching",
-      "category": "pitching"
-    },
-    {
-      "id": "S4012",
-      "name": "Marketing",
-      "category": "business"
-    }
+    { "id": "S4001", "name": "React", "category": "frontend" },
+    { "id": "S4002", "name": "Node.js", "category": "backend" },
+    { "id": "S4003", "name": "MongoDB", "category": "backend" },
+    { "id": "S4004", "name": "Python", "category": "data" },
+    { "id": "S4005", "name": "Figma", "category": "design" },
+    { "id": "S4006", "name": "UI/UX Design", "category": "design" },
+    { "id": "S4007", "name": "Networking", "category": "cloud" },
+    { "id": "S4008", "name": "Cybersecurity", "category": "security" },
+    { "id": "S4009", "name": "Machine Learning", "category": "ai" },
+    { "id": "S4010", "name": "Data Analysis", "category": "data" },
+    { "id": "S4011", "name": "Pitching", "category": "pitching" },
+    { "id": "S4012", "name": "Marketing", "category": "business" }
   ],
+
   "projects": [
-    {
-      "id": "P2001",
-      "ownerId": "U1001",
-      "title": "OCBC Hackathon Team",
+    { "id": "P2001", "ownerId": "U1001", "title": "OCBC Hackathon Team",
       "description": "Building a budgeting app that helps young adults track spending and save.",
-      "category": "hackathon",
-      "goal": "win",
-      "commitment": "3-6",
+      "category": "hackathon", "goal": "win", "commitment": "3-6",
       "roles": [
-        {
-          "roleId": "RL01",
-          "title": "Frontend Dev",
-          "skillIds": [
-            "S4001"
-          ],
-          "slots": 1
-        },
-        {
-          "roleId": "RL02",
-          "title": "Backend Dev",
-          "skillIds": [
-            "S4002",
-            "S4003"
-          ],
-          "slots": 1
-        },
-        {
-          "roleId": "RL03",
-          "title": "Data Analyst",
-          "skillIds": [
-            "S4004",
-            "S4010"
-          ],
-          "slots": 1
-        }
+        { "roleId": "RL01", "title": "Frontend Dev", "skillIds": ["S4001"], "slots": 1 },
+        { "roleId": "RL02", "title": "Backend Dev", "skillIds": ["S4002", "S4003"], "slots": 1 },
+        { "roleId": "RL03", "title": "Data Analyst", "skillIds": ["S4004", "S4010"], "slots": 1 }
       ],
-      "members": [
-        {
-          "userId": "U1004",
-          "roleId": "RL01"
-        }
-      ],
-      "deadline": "2027-02-15",
-      "status": "open",
-      "createdAt": "2026-12-01T10:30:00Z"
-    },
-    {
-      "id": "P2002",
-      "ownerId": "U1003",
-      "title": "Huawei ICT Prep Group",
+      "members": [ { "userId": "U1004", "roleId": "RL01" } ],
+      "deadline": "2027-02-15", "status": "open", "createdAt": "2026-12-01T10:30:00Z" },
+
+    { "id": "P2002", "ownerId": "U1003", "title": "Huawei ICT Prep Group",
       "description": "Study group for the next Huawei ICT Competition, networking track.",
-      "category": "competition",
-      "goal": "learn",
-      "commitment": "3-6",
-      "roles": [
-        {
-          "roleId": "RL01",
-          "title": "Networking Member",
-          "skillIds": [
-            "S4007"
-          ],
-          "slots": 2
-        }
-      ],
+      "category": "competition", "goal": "learn", "commitment": "3-6",
+      "roles": [ { "roleId": "RL01", "title": "Networking Member", "skillIds": ["S4007"], "slots": 2 } ],
       "members": [],
-      "deadline": "2027-01-31",
-      "status": "open",
-      "createdAt": "2026-12-03T09:00:00Z"
-    },
-    {
-      "id": "P2003",
-      "ownerId": "U1005",
-      "title": "Campus Food Map",
+      "deadline": "2027-01-31", "status": "open", "createdAt": "2026-12-03T09:00:00Z" },
+
+    { "id": "P2003", "ownerId": "U1005", "title": "Campus Food Map",
       "description": "A map of food spots around TP with prices and opening hours.",
-      "category": "personal",
-      "goal": "portfolio",
-      "commitment": "<3",
+      "category": "personal", "goal": "portfolio", "commitment": "<3",
       "roles": [
-        {
-          "roleId": "RL01",
-          "title": "Frontend Dev",
-          "skillIds": [
-            "S4001"
-          ],
-          "slots": 1
-        },
-        {
-          "roleId": "RL02",
-          "title": "Data Collector",
-          "skillIds": [
-            "S4010"
-          ],
-          "slots": 1
-        }
+        { "roleId": "RL01", "title": "Frontend Dev", "skillIds": ["S4001"], "slots": 1 },
+        { "roleId": "RL02", "title": "Data Collector", "skillIds": ["S4010"], "slots": 1 }
       ],
       "members": [],
-      "deadline": "2027-03-01",
-      "status": "open",
-      "createdAt": "2026-12-05T14:00:00Z"
-    },
-    {
-      "id": "P2004",
-      "ownerId": "U1002",
-      "title": "ITSIG Git Workshop",
+      "deadline": "2027-03-01", "status": "open", "createdAt": "2026-12-05T14:00:00Z" },
+
+    { "id": "P2004", "ownerId": "U1002", "title": "ITSIG Git Workshop",
       "description": "Run a beginner Git and GitHub workshop for Year 1 students.",
-      "category": "school",
-      "goal": "learn",
-      "commitment": "<3",
-      "roles": [
-        {
-          "roleId": "RL01",
-          "title": "Presenter",
-          "skillIds": [
-            "S4011"
-          ],
-          "slots": 1
-        }
-      ],
+      "category": "school", "goal": "learn", "commitment": "<3",
+      "roles": [ { "roleId": "RL01", "title": "Presenter", "skillIds": ["S4011"], "slots": 1 } ],
       "members": [],
-      "deadline": "2027-02-28",
-      "status": "open",
-      "createdAt": "2026-12-06T11:00:00Z"
-    },
-    {
-      "id": "P2005",
-      "ownerId": "U1004",
-      "title": "Hack&Roll Team",
+      "deadline": "2027-02-28", "status": "open", "createdAt": "2026-12-06T11:00:00Z" },
+
+    { "id": "P2005", "ownerId": "U1004", "title": "Hack&Roll Team",
       "description": "24-hour hackathon. Planning an AI study-buddy app.",
-      "category": "hackathon",
-      "goal": "win",
-      "commitment": "6+",
+      "category": "hackathon", "goal": "win", "commitment": "6+",
       "roles": [
-        {
-          "roleId": "RL01",
-          "title": "ML Engineer",
-          "skillIds": [
-            "S4009",
-            "S4004"
-          ],
-          "slots": 1
-        },
-        {
-          "roleId": "RL02",
-          "title": "Backend Dev",
-          "skillIds": [
-            "S4002"
-          ],
-          "slots": 1
-        }
+        { "roleId": "RL01", "title": "ML Engineer", "skillIds": ["S4009", "S4004"], "slots": 1 },
+        { "roleId": "RL02", "title": "Backend Dev", "skillIds": ["S4002"], "slots": 1 }
       ],
-      "members": [
-        {
-          "userId": "U1002",
-          "roleId": "RL02"
-        }
-      ],
-      "deadline": "2027-02-20",
-      "status": "open",
-      "createdAt": "2026-12-07T16:00:00Z"
-    },
-    {
-      "id": "P2006",
-      "ownerId": "U1003",
-      "title": "Cyber CTF Squad",
+      "members": [ { "userId": "U1002", "roleId": "RL02" } ],
+      "deadline": "2027-02-20", "status": "open", "createdAt": "2026-12-07T16:00:00Z" },
+
+    { "id": "P2006", "ownerId": "U1003", "title": "Cyber CTF Squad",
       "description": "Team for the national student CTF. Weekly practice on past challenges.",
-      "category": "competition",
-      "goal": "learn",
-      "commitment": "3-6",
-      "roles": [
-        {
-          "roleId": "RL01",
-          "title": "Security Analyst",
-          "skillIds": [
-            "S4008"
-          ],
-          "slots": 2
-        }
-      ],
-      "members": [
-        {
-          "userId": "U1001",
-          "roleId": "RL01"
-        }
-      ],
-      "deadline": "2027-02-01",
-      "status": "open",
-      "createdAt": "2026-12-08T10:00:00Z"
-    },
-    {
-      "id": "P2007",
-      "ownerId": "U1005",
-      "title": "Pitch Competition",
+      "category": "competition", "goal": "learn", "commitment": "3-6",
+      "roles": [ { "roleId": "RL01", "title": "Security Analyst", "skillIds": ["S4008"], "slots": 2 } ],
+      "members": [ { "userId": "U1001", "roleId": "RL01" } ],
+      "deadline": "2027-02-01", "status": "open", "createdAt": "2026-12-08T10:00:00Z" },
+
+    { "id": "P2007", "ownerId": "U1005", "title": "Pitch Competition",
       "description": "Business pitch competition. Team is now complete.",
-      "category": "competition",
-      "goal": "win",
-      "commitment": "3-6",
-      "roles": [
-        {
-          "roleId": "RL01",
-          "title": "Presenter",
-          "skillIds": [
-            "S4011"
-          ],
-          "slots": 1
-        }
-      ],
-      "members": [
-        {
-          "userId": "U1004",
-          "roleId": "RL01"
-        }
-      ],
-      "deadline": "2026-11-30",
-      "status": "closed",
-      "createdAt": "2026-11-01T09:00:00Z"
-    }
+      "category": "competition", "goal": "win", "commitment": "3-6",
+      "roles": [ { "roleId": "RL01", "title": "Presenter", "skillIds": ["S4011"], "slots": 1 } ],
+      "members": [ { "userId": "U1004", "roleId": "RL01" } ],
+      "deadline": "2026-11-30", "status": "closed", "createdAt": "2026-11-01T09:00:00Z" }
   ],
+
   "joinRequests": [
-    {
-      "id": "R3001",
-      "projectId": "P2001",
-      "applicantId": "U1002",
-      "roleId": "RL02",
+    { "id": "R3001", "projectId": "P2001", "applicantId": "U1002", "roleId": "RL02",
       "message": "I built REST APIs with Node.js for a school project.",
-      "status": "pending",
-      "createdAt": "2026-12-09T09:00:00Z",
-      "updatedAt": "2026-12-09T09:00:00Z"
-    },
-    {
-      "id": "R3002",
-      "projectId": "P2001",
-      "applicantId": "U1005",
-      "roleId": "RL03",
+      "status": "pending", "createdAt": "2026-12-09T09:00:00Z", "updatedAt": "2026-12-09T09:00:00Z" },
+    { "id": "R3002", "projectId": "P2001", "applicantId": "U1005", "roleId": "RL03",
       "message": "I do Python data analysis and made dashboards for two modules.",
-      "status": "pending",
-      "createdAt": "2026-12-09T13:00:00Z",
-      "updatedAt": "2026-12-09T13:00:00Z"
-    },
-    {
-      "id": "R3003",
-      "projectId": "P2002",
-      "applicantId": "U1001",
-      "roleId": "RL01",
+      "status": "pending", "createdAt": "2026-12-09T13:00:00Z", "updatedAt": "2026-12-09T13:00:00Z" },
+    { "id": "R3003", "projectId": "P2002", "applicantId": "U1001", "roleId": "RL01",
       "message": "Want to learn networking properly before my internship.",
-      "status": "pending",
-      "createdAt": "2026-12-10T10:00:00Z",
-      "updatedAt": "2026-12-10T10:00:00Z"
-    },
-    {
-      "id": "R3004",
-      "projectId": "P2006",
-      "applicantId": "U1001",
-      "roleId": "RL01",
+      "status": "pending", "createdAt": "2026-12-10T10:00:00Z", "updatedAt": "2026-12-10T10:00:00Z" },
+    { "id": "R3004", "projectId": "P2006", "applicantId": "U1001", "roleId": "RL01",
       "message": "Did a few CTFs on TryHackMe and want a team.",
-      "status": "accepted",
-      "createdAt": "2026-12-08T12:00:00Z",
-      "updatedAt": "2026-12-08T18:00:00Z"
-    },
-    {
-      "id": "R3005",
-      "projectId": "P2007",
-      "applicantId": "U1001",
-      "roleId": "RL01",
+      "status": "accepted", "createdAt": "2026-12-08T12:00:00Z", "updatedAt": "2026-12-08T18:00:00Z" },
+    { "id": "R3005", "projectId": "P2007", "applicantId": "U1001", "roleId": "RL01",
       "message": "I've pitched at two ITSIG events.",
-      "status": "rejected",
-      "createdAt": "2026-11-05T09:00:00Z",
-      "updatedAt": "2026-11-06T09:00:00Z"
-    }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+      "status": "rejected", "createdAt": "2026-11-05T09:00:00Z", "updatedAt": "2026-11-06T09:00:00Z" }
+  ]
 }

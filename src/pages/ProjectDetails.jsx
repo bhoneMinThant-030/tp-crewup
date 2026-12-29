@@ -4,6 +4,8 @@ import { useParams, Link } from "react-router";
 import { getProject } from "../api/projects";
 import { getUsers } from "../api/users";
 import { getSkills } from "../api/skills";
+import { getJoinRequests } from "../api/joinRequests";
+import ApplyModal from "../components/ApplyModal";
 import SlotBar from "../components/SlotBar";
 import { initials } from "../utils/users";
 import useAuth from "../context/useAuth";
@@ -12,6 +14,7 @@ import {
   GOAL_LABELS,
   COMMITMENT_LABELS,
   filledCount,
+  openRoles,
   isRecruiting,
   totalSlots,
   formatDate,
@@ -30,17 +33,22 @@ const ProjectDetails = () => {
   const [skills, setSkills] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [myRequests, setMyRequests] = useState([]); // my join requests for this project
+  const [showApply, setShowApply] = useState(false); // is the Apply pop-up open?
 
-  // 4. useEffect: load the project, users and skills; runs again if the id changes
+  // 4. useEffect: load the project, users, skills and (if logged in) my requests;
+  //    runs again if the id or the logged-in user changes
   useEffect(() => {
     const loadData = async () => {
       try {
         const projectData = await getProject(id);
         const userData = await getUsers();
         const skillData = await getSkills();
+        const requestData = user ? await getJoinRequests({ projectId: id, applicantId: user.id }) : [];
         setProject(projectData);
         setUsers(userData);
         setSkills(skillData);
+        setMyRequests(requestData);
       } catch (e) {
         console.error("Error fetching project:", e.message);
         setError(e.message);
@@ -49,7 +57,7 @@ const ProjectDetails = () => {
       }
     };
     loadData();
-  }, [id]);
+  }, [id, user]);
 
   // 5. helpers: turn an id into a name
   const userName = (userId) => users.find((user) => user.id === userId)?.name || "Unknown user";
@@ -79,7 +87,19 @@ const ProjectDetails = () => {
   const days = daysLeft(project.deadline);
   const owner = userName(project.ownerId);
 
-  // 8. render the page: main column on the left, "At a glance" card on the right
+  // 8. what the Apply area should show, checked in order (first match wins)
+  const isOwner = user?.id === project.ownerId;
+  const isMember = project.members.some((member) => member.userId === user?.id);
+  const hasPending = myRequests.some((request) => request.status === "pending");
+  const canApply = isRecruiting(project) && openRoles(project).length > 0;
+
+  // after the pop-up saves, remember the new request so the button changes to "pending"
+  const handleApplied = (saved) => {
+    setMyRequests((prev) => [...prev, saved]);
+    setShowApply(false);
+  };
+
+  // 9. render the page: main column on the left, "At a glance" card on the right
   return (
     <div className="mx-auto max-w-5xl">
       <Link to="/browse" className="text-sm text-muted hover:text-ink">
@@ -187,6 +207,33 @@ const ProjectDetails = () => {
             </p>
           </div>
 
+          {/* Apply area: one message or button depending on who is looking */}
+          <div className="border-t border-hairline pt-5">
+            {!user ? (
+              <Link to="/login" state={{ from: `/projects/${id}` }} className="btn-primary block text-center">
+                Log in to apply
+              </Link>
+            ) : isOwner ? (
+              <Link to="/activity" className="btn-ghost block text-center">
+                This is your project · Manage requests
+              </Link>
+            ) : isMember ? (
+              <p className="tag block py-2 text-center">You're on this team</p>
+            ) : hasPending ? (
+              <Link to="/activity" className="btn-ghost block text-center">
+                Request pending · View in My Activity
+              </Link>
+            ) : canApply ? (
+              <button type="button" onClick={() => setShowApply(true)} className="btn-primary w-full">
+                Apply to join
+              </button>
+            ) : (
+              <p className="tag block py-2 text-center">
+                {isRecruiting(project) ? "All roles are full" : "Not accepting applications"}
+              </p>
+            )}
+          </div>
+
           <div className="flex items-center gap-3 border-t border-hairline pt-5">
             <span className="avatar">{initials(owner)}</span>
             <div>
@@ -198,6 +245,16 @@ const ProjectDetails = () => {
           </div>
         </aside>
       </div>
+
+      {/* the pop-up is only on the page while showApply is true */}
+      {showApply && (
+        <ApplyModal
+          project={project}
+          applicantId={user.id}
+          onClose={() => setShowApply(false)}
+          onApplied={handleApplied}
+        />
+      )}
     </div>
   );
 };
