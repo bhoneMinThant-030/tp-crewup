@@ -13,3 +13,6 @@ export const normalizeEmail = (email = "") => {
   const [local, domain = ""] = email.trim().split("@");
   return `${local.toUpperCase()}@${domain.toLowerCase()}`;
 };
+
+// "github.com/weijie" -> "https://github.com/weijie" (links need https:// to open another site)
+export const toUrl = (link) => (/^https?:\/\//.test(link) ? link : `https://${link}`);
