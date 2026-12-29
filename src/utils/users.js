@@ -6,3 +6,10 @@ export const initials = (name = "") =>
     .map((word) => word[0])
     .join("")
     .toUpperCase();
+
+// Make emails match the db.json format: "2501234a@Student.tp.edu.sg" -> "2501234A@student.tp.edu.sg"
+// (admin number in capitals, domain in lowercase), so the same student always matches
+export const normalizeEmail = (email = "") => {
+  const [local, domain = ""] = email.trim().split("@");
+  return `${local.toUpperCase()}@${domain.toLowerCase()}`;
+};

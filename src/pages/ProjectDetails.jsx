@@ -6,6 +6,7 @@ import { getUsers } from "../api/users";
 import { getSkills } from "../api/skills";
 import SlotBar from "../components/SlotBar";
 import { initials } from "../utils/users";
+import useAuth from "../context/useAuth";
 import {
   CATEGORY_LABELS,
   GOAL_LABELS,
@@ -21,6 +22,7 @@ import {
 const ProjectDetails = () => {
   // 2. get the project id from the URL (/projects/:id)
   const { id } = useParams();
+  const { user } = useAuth(); // null when logged out
 
   // 3. create state variables
   const [project, setProject] = useState(null);
@@ -93,6 +95,12 @@ const ProjectDetails = () => {
               {CATEGORY_LABELS[project.category]}
             </span>
             {!isRecruiting(project) && <span className="tag ml-2">Closed</span>}
+            {/* only the owner sees the Edit button */}
+            {user?.id === project.ownerId && (
+              <Link to={`/projects/edit/${project.id}`} className="btn-ghost float-right">
+                Edit project
+              </Link>
+            )}
             <h1 className="mt-3 text-[clamp(1.5rem,3vw,2rem)] leading-tight">{project.title}</h1>
             <p className="mt-4">{project.description}</p>
           </section>

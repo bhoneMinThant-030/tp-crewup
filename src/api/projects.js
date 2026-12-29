@@ -14,5 +14,6 @@ export const createProject = (project) =>
 export const updateProject = (id, changes) =>
   request(`/projects/${id}`, { method: "PATCH", body: JSON.stringify(changes) });
 
-// DELETE a project
-export const deleteProject = (id) => request(`/projects/${id}`, { method: "DELETE" });
+// DELETE a project. _dependent=joinRequests also deletes its join requests
+export const deleteProject = (id) =>
+  request(`/projects/${id}?_dependent=joinRequests`, { method: "DELETE" });
